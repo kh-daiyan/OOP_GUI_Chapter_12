@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 12 Java Swing Code Snippets (Fig. 12.9 – Fig. 12.48)</title>
+
+  <!-- Highlight.js (common bundle, includes Java) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #141413;
+      --surface: #1b1b19;
+      --bar: #222220;
+      --border: #2f2f2b;
+      --text: #e8e6dc;
+      --muted: #8f8d82;
+      --lemon: #f2e86d;
+      --lemon-dim: #cfc65a;
+      --lime: #b4d96b;
+      --amber: #f0a964;
+      --sky: #8fc3d6;
+      --orchid: #c7a2dc;
+      --mono: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: var(--bg); }
+
+    body {
+      margin: 0 auto;
+      max-width: 960px;
+      padding: 3rem 1.25rem 5rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    ::selection { background: var(--lemon); color: #141413; }
+
+    header { margin-bottom: 2.5rem; }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3.2vw, 2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--lemon);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* One bordered unit per snippet: title bar + code */
+    .snippet-card {
+      margin: 0 0 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .snippet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.55rem 0.75rem 0.55rem 1rem;
+      background: var(--bar);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .snippet-header h2 {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      margin: 0;
+      padding: 1rem 1.1rem 1.15rem;
+      overflow-x: auto;
+      background: transparent;
+      tab-size: 4;
+    }
+
+    pre code,
+    pre code.hljs {
+      display: block;
+      padding: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    /* Copy button */
+    .copy-btn {
+      flex-shrink: 0;
+      min-width: 4.75rem;
+      padding: 0.3rem 0.8rem;
+      font: 600 0.8rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--lemon);
+      background: transparent;
+      border: 1px solid var(--lemon-dim);
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--lemon);
+      border-color: var(--lemon);
+      color: #141413;
+    }
+
+    .copy-btn:focus-visible {
+      outline: 2px solid var(--lemon);
+      outline-offset: 2px;
+    }
+
+    .copy-btn.copied {
+      background: var(--lemon);
+      border-color: var(--lemon);
+      color: #141413;
+    }
+
+    /* Syntax theme (Highlight.js token classes) */
+    .hljs-comment,
+    .hljs-doctag { color: #7a786d; font-style: italic; }
+
+    .hljs-keyword,
+    .hljs-literal,
+    .hljs-selector-tag { color: var(--lemon); }
+
+    .hljs-string { color: var(--lime); }
+
+    .hljs-number { color: var(--amber); }
+
+    .hljs-built_in,
+    .hljs-type { color: var(--sky); }
+
+    .hljs-title,
+    .hljs-title.class_,
+    .hljs-title.function_ { color: #f4f1e4; font-weight: 600; }
+
+    .hljs-meta,
+    .hljs-meta .hljs-keyword { color: var(--orchid); }
+
+    .hljs-params,
+    .hljs-variable,
+    .hljs-attr { color: var(--text); }
+
+    .hljs-subst { color: var(--text); }
+
+    .hljs-emphasis { font-style: italic; }
+    .hljs-strong { font-weight: 700; }
+
+    @media (max-width: 520px) {
+      body { padding-top: 2rem; }
+      .snippet-header { padding-left: 0.8rem; }
+      pre { padding: 0.85rem 0.8rem 1rem; }
+      pre code, pre code.hljs { font-size: 0.8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .copy-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chapter 12: GUI Components: Part I (Fig. 12.9 – Fig. 12.48)</h1>
+      <p>Exact Java source listings with one-click copy buttons.</p>
+    </header>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.9: TextFieldFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-0">Copy</button>
+      </div>
+      <pre><code id="code-0">// Fig. 12.9: TextFieldFrame.java
+// JTextFields and JPasswordFields.
+import java.awt.FlowLayout;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JFrame;
+import javax.swing.JTextField;
+import javax.swing.JPasswordField;
+import javax.swing.JOptionPane;
+
+public class TextFieldFrame extends JFrame
+{
+   private final JTextField textField1; // text field with set size
+   private final JTextField textField2; // text field with text
+   private final JTextField textField3; // text field with text and size
+   private final JPasswordField passwordField; // password field with text
+
+   // TextFieldFrame constructor adds JTextFields to JFrame
+   public TextFieldFrame()
+   {
+      super(&quot;Testing JTextField and JPasswordField&quot;);
+      setLayout(new FlowLayout());
+
+      // construct text field with 10 columns
+      textField1 = new JTextField(10);
+      add(textField1); // add textField1 to JFrame
+
+      // construct text field with default text
+      textField2 = new JTextField(&quot;Enter text here&quot;);
+      add(textField2); // add textField2 to JFrame
+
+      // construct text field with default text and 21 columns
+      textField3 = new JTextField(&quot;Uneditable text field&quot;, 21);
+      textField3.setEditable(false); // disable editing
+      add(textField3); // add textField3 to JFrame
+
+      // construct password field with default text
+      passwordField = new JPasswordField(&quot;Hidden text&quot;);
+      add(passwordField); // add passwordField to JFrame
+
+      // register event handlers
+      TextFieldHandler handler = new TextFieldHandler();
+      textField1.addActionListener(handler);
+      textField2.addActionListener(handler);
+      textField3.addActionListener(handler);
+      passwordField.addActionListener(handler);
+   }
+
+   // private inner class for event handling
+   private class TextFieldHandler implements ActionListener
+   {
+      // process text field events
+      @Override
+      public void actionPerformed(ActionEvent event)
+      {
+         String string = &quot;&quot;;
+
+         // user pressed Enter in JTextField textField1
+         if (event.getSource() == textField1)
+            string = String.format(&quot;textField1: %s&quot;,
+               event.getActionCommand());
+
+         // user pressed Enter in JTextField textField2
+         else if (event.getSource() == textField2)
+            string = String.format(&quot;textField2: %s&quot;,
+               event.getActionCommand());
+
+         // user pressed Enter in JTextField textField3
+         else if (event.getSource() == textField3)
+            string = String.format(&quot;textField3: %s&quot;,
+               event.getActionCommand());
+
+         // user pressed Enter in JTextField passwordField
+         else if (event.getSource() == passwordField)
+            string = String.format(&quot;passwordField: %s&quot;,
+               event.getActionCommand());
+
+         // display JTextField content
+         JOptionPane.showMessageDialog(null, string);
+      }
+   } // end private inner class TextFieldHandler
+} // end class TextFieldFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.10: TextFieldTest.java</h2>
+        <button type="button" class="copy-btn" data-target="code-1">Copy</button>
+      </div>
+      <pre><code id="code-1">// Fig. 12.10: TextFieldTest.java
+// Testing TextFieldFrame.
+import javax.swing.JFrame;
+
+public class TextFieldTest
+{
+   public static void main(String[] args)
+   {
+      TextFieldFrame textFieldFrame = new TextFieldFrame();
+      textFieldFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      textFieldFrame.setSize(350, 100);
+      textFieldFrame.setVisible(true);
+   }
+} // end class TextFieldTest</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.15: ButtonFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-2">Copy</button>
+      </div>
+      <pre><code id="code-2">// Fig. 12.15: ButtonFrame.java
+// Command buttons and action events.
+import java.awt.FlowLayout;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JFrame;
+import javax.swing.JButton;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+
+public class ButtonFrame extends JFrame
+{
+   private final JButton plainJButton; // button with just text
+   private final JButton fancyJButton; // button with icons
+
+   // ButtonFrame adds JButtons to JFrame
+   public ButtonFrame()
+   {
+      super(&quot;Testing Buttons&quot;);
+      setLayout(new FlowLayout());
+
+      plainJButton = new JButton(&quot;Plain Button&quot;); // button with text
+      add(plainJButton); // add plainJButton to JFrame
+
+      Icon bug1 = new ImageIcon(getClass().getResource(&quot;bug1.gif&quot;));
+      Icon bug2 = new ImageIcon(getClass().getResource(&quot;bug2.gif&quot;));
+      fancyJButton = new JButton(&quot;Fancy Button&quot;, bug1); // set image
+      fancyJButton.setRolloverIcon(bug2); // set rollover image
+      add(fancyJButton); // add fancyJButton to JFrame
+
+      // create new ButtonHandler for button event handling
+      ButtonHandler handler = new ButtonHandler();
+      fancyJButton.addActionListener(handler);
+      plainJButton.addActionListener(handler);
+   }
+
+   // inner class for button event handling
+   private class ButtonHandler implements ActionListener
+   {
+      // handle button event
+      @Override
+      public void actionPerformed(ActionEvent event)
+      {
+         JOptionPane.showMessageDialog(ButtonFrame.this, String.format(
+            &quot;You pressed: %s&quot;, event.getActionCommand()));
+      }
+   }
+} // end class ButtonFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.16: ButtonTest.java</h2>
+        <button type="button" class="copy-btn" data-target="code-3">Copy</button>
+      </div>
+      <pre><code id="code-3">// Fig. 12.16: ButtonTest.java
+// Testing ButtonFrame.
+import javax.swing.JFrame;
+
+public class ButtonTest
+{
+   public static void main(String[] args)
+   {
+      ButtonFrame buttonFrame = new ButtonFrame();
+      buttonFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      buttonFrame.setSize(275, 110);
+      buttonFrame.setVisible(true);
+   }
+} // end class ButtonTest</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.17: CheckBoxFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-4">Copy</button>
+      </div>
+      <pre><code id="code-4">// Fig. 12.17: CheckBoxFrame.java
+// JCheckBoxes and item events.
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.event.ItemListener;
+import java.awt.event.ItemEvent;
+import javax.swing.JFrame;
+import javax.swing.JTextField;
+import javax.swing.JCheckBox;
+
+public class CheckBoxFrame extends JFrame
+{
+   private final JTextField textField; // displays text in changing fonts
+   private final JCheckBox boldJCheckBox; // to select/deselect bold
+   private final JCheckBox italicJCheckBox; // to select/deselect italic
+
+   // CheckBoxFrame constructor adds JCheckBoxes to JFrame
+   public CheckBoxFrame()
+   {
+      super(&quot;JCheckBox Test&quot;);
+      setLayout(new FlowLayout());
+
+      // set up JTextField and set its font
+      textField = new JTextField(&quot;Watch the font style change&quot;, 20);
+      textField.setFont(new Font(&quot;Serif&quot;, Font.PLAIN, 14));
+      add(textField); // add textField to JFrame
+
+      boldJCheckBox = new JCheckBox(&quot;Bold&quot;);
+      italicJCheckBox = new JCheckBox(&quot;Italic&quot;);
+      add(boldJCheckBox); // add bold checkbox to JFrame
+      add(italicJCheckBox); // add italic checkbox to JFrame
+
+      // register listeners for JCheckBoxes
+      CheckBoxHandler handler = new CheckBoxHandler();
+      boldJCheckBox.addItemListener(handler);
+      italicJCheckBox.addItemListener(handler);
+   }
+
+   // private inner class for ItemListener event handling
+   private class CheckBoxHandler implements ItemListener
+   {
+      // respond to checkbox events
+      @Override
+      public void itemStateChanged(ItemEvent event)
+      {
+         Font font = null; // stores the new Font
+
+         // determine which CheckBoxes are checked and create Font
+         if (boldJCheckBox.isSelected() &amp;&amp; italicJCheckBox.isSelected())
+            font = new Font(&quot;Serif&quot;, Font.BOLD + Font.ITALIC, 14);
+         else if (boldJCheckBox.isSelected())
+            font = new Font(&quot;Serif&quot;, Font.BOLD, 14);
+         else if (italicJCheckBox.isSelected())
+            font = new Font(&quot;Serif&quot;, Font.ITALIC, 14);
+         else
+            font = new Font(&quot;Serif&quot;, Font.PLAIN, 14);
+
+         textField.setFont(font);
+      }
+   }
+} // end class CheckBoxFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.18: CheckBoxTest.java</h2>
+        <button type="button" class="copy-btn" data-target="code-5">Copy</button>
+      </div>
+      <pre><code id="code-5">// Fig. 12.18: CheckBoxTest.java
+// Testing CheckBoxFrame.
+import javax.swing.JFrame;
+
+public class CheckBoxTest
+{
+   public static void main(String[] args)
+   {
+      CheckBoxFrame checkBoxFrame = new CheckBoxFrame();
+      checkBoxFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      checkBoxFrame.setSize(275, 100);
+      checkBoxFrame.setVisible(true);
+   }
+} // end class CheckBoxTest</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.19: RadioButtonFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-6">Copy</button>
+      </div>
+      <pre><code id="code-6">// Fig. 12.19: RadioButtonFrame.java
+// Creating radio buttons using ButtonGroup and JRadioButton.
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.event.ItemListener;
+import java.awt.event.ItemEvent;
+import javax.swing.JFrame;
+import javax.swing.JTextField;
+import javax.swing.JRadioButton;
+import javax.swing.ButtonGroup;
+
+public class RadioButtonFrame extends JFrame
+{
+   private final JTextField textField; // used to display font changes
+   private final Font plainFont; // font for plain text
+   private final Font boldFont; // font for bold text
+   private final Font italicFont; // font for italic text
+   private final Font boldItalicFont; // font for bold and italic text
+
+   private final JRadioButton plainJRadioButton; // selects plain text
+   private final JRadioButton boldJRadioButton; // selects bold text
+   private final JRadioButton italicJRadioButton; // selects italic text
+   private final JRadioButton boldItalicJRadioButton; // bold and italic
+   private final ButtonGroup radioGroup; // holds radio buttons
+
+   // RadioButtonFrame constructor adds JRadioButtons to JFrame
+   public RadioButtonFrame()
+   {
+      super(&quot;RadioButton Test&quot;);
+      setLayout(new FlowLayout());
+
+      textField = new JTextField(&quot;Watch the font style change&quot;, 25);
+      add(textField); // add textField to JFrame
+
+      // create radio buttons
+      plainJRadioButton = new JRadioButton(&quot;Plain&quot;, true);
+      boldJRadioButton = new JRadioButton(&quot;Bold&quot;, false);
+      italicJRadioButton = new JRadioButton(&quot;Italic&quot;, false);
+      boldItalicJRadioButton = new JRadioButton(&quot;Bold/Italic&quot;, false);
+      add(plainJRadioButton); // add plain button to JFrame
+      add(boldJRadioButton); // add bold button to JFrame
+      add(italicJRadioButton); // add italic button to JFrame
+      add(boldItalicJRadioButton); // add bold and italic button
+
+      // create logical relationship between JRadioButtons
+      radioGroup = new ButtonGroup(); // create ButtonGroup
+      radioGroup.add(plainJRadioButton); // add plain to group
+      radioGroup.add(boldJRadioButton); // add bold to group
+      radioGroup.add(italicJRadioButton); // add italic to group
+      radioGroup.add(boldItalicJRadioButton); // add bold and italic
+
+      // create font objects
+      plainFont = new Font(&quot;Serif&quot;, Font.PLAIN, 14);
+      boldFont = new Font(&quot;Serif&quot;, Font.BOLD, 14);
+      italicFont = new Font(&quot;Serif&quot;, Font.ITALIC, 14);
+      boldItalicFont = new Font(&quot;Serif&quot;, Font.BOLD + Font.ITALIC, 14);
+      textField.setFont(plainFont);
+
+      // register events for JRadioButtons
+      plainJRadioButton.addItemListener(
+         new RadioButtonHandler(plainFont));
+      boldJRadioButton.addItemListener(
+         new RadioButtonHandler(boldFont));
+      italicJRadioButton.addItemListener(
+         new RadioButtonHandler(italicFont));
+      boldItalicJRadioButton.addItemListener(
+         new RadioButtonHandler(boldItalicFont));
+   }
+
+   // private inner class to handle radio button events
+   private class RadioButtonHandler implements ItemListener
+   {
+      private Font font; // font associated with this listener
+
+      public RadioButtonHandler(Font f)
+      {
+         font = f;
+      }
+
+      // handle radio button events
+      @Override
+      public void itemStateChanged(ItemEvent event)
+      {
+         textField.setFont(font);
+      }
+   }
+} // end class RadioButtonFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.20: RadioButtonTest.java</h2>
+        <button type="button" class="copy-btn" data-target="code-7">Copy</button>
+      </div>
+      <pre><code id="code-7">// Fig. 12.20: RadioButtonTest.java
+// Testing RadioButtonFrame.
+import javax.swing.JFrame;
+
+public class RadioButtonTest
+{
+   public static void main(String[] args)
+   {
+      RadioButtonFrame radioButtonFrame = new RadioButtonFrame();
+      radioButtonFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      radioButtonFrame.setSize(300, 100);
+      radioButtonFrame.setVisible(true);
+   }
+} // end class RadioButtonTest</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.21: ComboBoxFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-8">Copy</button>
+      </div>
+      <pre><code id="code-8">// Fig. 12.21: ComboBoxFrame.java
+// JComboBox that displays a list of image names.
+import java.awt.FlowLayout;
+import java.awt.event.ItemListener;
+import java.awt.event.ItemEvent;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JComboBox;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+
+public class ComboBoxFrame extends JFrame
+{
+   private final JComboBox&lt;String&gt; imagesJComboBox; // holds icon names
+   private final JLabel label; // displays selected icon
+
+   private static final String[] names =
+      {&quot;bug1.gif&quot;, &quot;bug2.gif&quot;, &quot;travelbug.gif&quot;, &quot;buganim.gif&quot;};
+   private final Icon[] icons = {
+      new ImageIcon(getClass().getResource(names[0])),
+      new ImageIcon(getClass().getResource(names[1])),
+      new ImageIcon(getClass().getResource(names[2])),
+      new ImageIcon(getClass().getResource(names[3]))};
+
+   // ComboBoxFrame constructor adds JComboBox to JFrame
+   public ComboBoxFrame()
+   {
+      super(&quot;Testing JComboBox&quot;);
+      setLayout(new FlowLayout()); // set frame layout
+
+      imagesJComboBox = new JComboBox&lt;String&gt;(names); // set up JComboBox
+      imagesJComboBox.setMaximumRowCount(3); // display three rows
+
+      imagesJComboBox.addItemListener(
+         new ItemListener() // anonymous inner class
+         {
+            // handle JComboBox event
+            @Override
+            public void itemStateChanged(ItemEvent event)
+            {
+               // determine whether item selected
+               if (event.getStateChange() == ItemEvent.SELECTED)
+                  label.setIcon(icons[
+                     imagesJComboBox.getSelectedIndex()]);
+            }
+         } // end anonymous inner class
+      ); // end call to addItemListener
+
+      add(imagesJComboBox); // add combo box to JFrame
+      label = new JLabel(icons[0]); // display first icon
+      add(label); // add label to JFrame
+   }
+} // end class ComboBoxFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.22: ComboBoxTest.java</h2>
+        <button type="button" class="copy-btn" data-target="code-9">Copy</button>
+      </div>
+      <pre><code id="code-9">// Fig. 12.22: ComboBoxTest.java
+// Testing ComboBoxFrame.
+import javax.swing.JFrame;
+
+public class ComboBoxTest
+{
+   public static void main(String[] args)
+   {
+      ComboBoxFrame comboBoxFrame = new ComboBoxFrame();
+      comboBoxFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      comboBoxFrame.setSize(350, 150);
+      comboBoxFrame.setVisible(true);
+   }
+} // end class ComboBoxTest</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.23: ListFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-10">Copy</button>
+      </div>
+      <pre><code id="code-10">// Fig. 12.23: ListFrame.java
+// JList that displays a list of colors.
+import java.awt.FlowLayout;
+import java.awt.Color;
+import javax.swing.JFrame;
+import javax.swing.JList;
+import javax.swing.JScrollPane;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.ListSelectionModel;
+
+public class ListFrame extends JFrame
+{
+   private final JList&lt;String&gt; colorJList; // list to display colors
+   private static final String[] colorNames = {&quot;Black&quot;, &quot;Blue&quot;, &quot;Cyan&quot;,
+      &quot;Dark Gray&quot;, &quot;Gray&quot;, &quot;Green&quot;, &quot;Light Gray&quot;, &quot;Magenta&quot;,
+      &quot;Orange&quot;, &quot;Pink&quot;, &quot;Red&quot;, &quot;White&quot;, &quot;Yellow&quot;};
+   private static final Color[] colors = {Color.BLACK, Color.BLUE,
+      Color.CYAN, Color.DARK_GRAY, Color.GRAY, Color.GREEN,
+      Color.LIGHT_GRAY, Color.MAGENTA, Color.ORANGE, Color.PINK,
+      Color.RED, Color.WHITE, Color.YELLOW};
+
+   // ListFrame constructor add JScrollPane containing JList to JFrame
+   public ListFrame()
+   {
+      super(&quot;List Test&quot;);
+      setLayout(new FlowLayout());
+
+      colorJList = new JList&lt;String&gt;(colorNames); // list of colorNames
+      colorJList.setVisibleRowCount(5); // display five rows at once
+
+      // do not allow multiple selections
+      colorJList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+      // add a JScrollPane containing JList to frame
+      add(new JScrollPane(colorJList));
+
+      colorJList.addListSelectionListener(
+         new ListSelectionListener() // anonymous inner class
+         {
+            // handle list selection events
+            @Override
+            public void valueChanged(ListSelectionEvent event)
+            {
+               getContentPane().setBackground(
+                  colors[colorJList.getSelectedIndex()]);
+            }
+         }
+      );
+   }
+} // end class ListFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.24: ListTest.java</h2>
+        <button type="button" class="copy-btn" data-target="code-11">Copy</button>
+      </div>
+      <pre><code id="code-11">// Fig. 12.24: ListTest.java
+// Selecting colors from a JList.
+import javax.swing.JFrame;
+
+public class ListTest
+{
+   public static void main(String[] args)
+   {
+      ListFrame listFrame = new ListFrame(); // create ListFrame
+      listFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      listFrame.setSize(350, 150);
+      listFrame.setVisible(true);
+   }
+} // end class ListTest</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.25: MultipleSelectionFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-12">Copy</button>
+      </div>
+      <pre><code id="code-12">// Fig. 12.25: MultipleSelectionFrame.java
+// JList that allows multiple selections.
+import java.awt.FlowLayout;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JFrame;
+import javax.swing.JList;
+import javax.swing.JButton;
+import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
+
+public class MultipleSelectionFrame extends JFrame
+{
+   private final JList&lt;String&gt; colorJList; // list to hold color names
+   private final JList&lt;String&gt; copyJList; // list to hold copied names
+   private JButton copyJButton; // button to copy selected names
+   private static final String[] colorNames = {&quot;Black&quot;, &quot;Blue&quot;, &quot;Cyan&quot;,
+      &quot;Dark Gray&quot;, &quot;Gray&quot;, &quot;Green&quot;, &quot;Light Gray&quot;, &quot;Magenta&quot;, &quot;Orange&quot;,
+      &quot;Pink&quot;, &quot;Red&quot;, &quot;White&quot;, &quot;Yellow&quot;};
+
+   // MultipleSelectionFrame constructor
+   public MultipleSelectionFrame()
+   {
+      super(&quot;Multiple Selection Lists&quot;);
+      setLayout(new FlowLayout());
+
+      colorJList = new JList&lt;String&gt;(colorNames); // list of color names
+      colorJList.setVisibleRowCount(5); // show five rows
+      colorJList.setSelectionMode(
+         ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+      add(new JScrollPane(colorJList)); // add list with scrollpane
+
+      copyJButton = new JButton(&quot;Copy &gt;&gt;&gt;&quot;);
+      copyJButton.addActionListener(
+         new ActionListener() // anonymous inner class
+         {
+            // handle button event
+            @Override
+            public void actionPerformed(ActionEvent event)
+            {
+               // place selected values in copyJList
+               copyJList.setListData(
+                  colorJList.getSelectedValuesList().toArray(
+                     new String[0]));
+            }
+         }
+      );
+
+      add(copyJButton); // add copy button to JFrame
+
+      copyJList = new JList&lt;String&gt;(); // list to hold copied color names
+      copyJList.setVisibleRowCount(5); // show 5 rows
+      copyJList.setFixedCellWidth(100); // set width
+      copyJList.setFixedCellHeight(15); // set height
+      copyJList.setSelectionMode(
+         ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+      add(new JScrollPane(copyJList)); // add list with scrollpane
+   }
+} // end class MultipleSelectionFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.26: MultipleSelectionTest.java</h2>
+        <button type="button" class="copy-btn" data-target="code-13">Copy</button>
+      </div>
+      <pre><code id="code-13">// Fig. 12.26: MultipleSelectionTest.java
+// Testing MultipleSelectionFrame.
+import javax.swing.JFrame;
+
+public class MultipleSelectionTest
+{
+   public static void main(String[] args)
+   {
+      MultipleSelectionFrame multipleSelectionFrame =
+         new MultipleSelectionFrame();
+      multipleSelectionFrame.setDefaultCloseOperation(
+         JFrame.EXIT_ON_CLOSE);
+      multipleSelectionFrame.setSize(350, 150);
+      multipleSelectionFrame.setVisible(true);
+   }
+} // end class MultipleSelectionTest</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.28: MouseTrackerFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-14">Copy</button>
+      </div>
+      <pre><code id="code-14">// Fig. 12.28: MouseTrackerFrame.java
+// Mouse event handling.
+import java.awt.Color;
+import java.awt.BorderLayout;
+import java.awt.event.MouseListener;
+import java.awt.event.MouseMotionListener;
+import java.awt.event.MouseEvent;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+
+public class MouseTrackerFrame extends JFrame
+{
+   private final JPanel mousePanel; // panel in which mouse events occur
+   private final JLabel statusBar; // displays event information
+
+   // MouseTrackerFrame constructor sets up GUI and
+   // registers mouse event handlers
+   public MouseTrackerFrame()
+   {
+      super(&quot;Demonstrating Mouse Events&quot;);
+
+      mousePanel = new JPanel();
+      mousePanel.setBackground(Color.WHITE);
+      add(mousePanel, BorderLayout.CENTER); // add panel to JFrame
+
+      statusBar = new JLabel(&quot;Mouse outside JPanel&quot;);
+      add(statusBar, BorderLayout.SOUTH); // add label to JFrame
+
+      // create and register listener for mouse and mouse motion events
+      MouseHandler handler = new MouseHandler();
+      mousePanel.addMouseListener(handler);
+      mousePanel.addMouseMotionListener(handler);
+   }
+
+   private class MouseHandler implements MouseListener,
+      MouseMotionListener
+   {
+      // MouseListener event handlers
+      // handle event when mouse released immediately after press
+      @Override
+      public void mouseClicked(MouseEvent event)
+      {
+         statusBar.setText(String.format(&quot;Clicked at [%d, %d]&quot;,
+            event.getX(), event.getY()));
+      }
+
+      // handle event when mouse pressed
+      @Override
+      public void mousePressed(MouseEvent event)
+      {
+         statusBar.setText(String.format(&quot;Pressed at [%d, %d]&quot;,
+            event.getX(), event.getY()));
+      }
+
+      // handle event when mouse released
+      @Override
+      public void mouseReleased(MouseEvent event)
+      {
+         statusBar.setText(String.format(&quot;Released at [%d, %d]&quot;,
+            event.getX(), event.getY()));
+      }
+
+      // handle event when mouse enters area
+      @Override
+      public void mouseEntered(MouseEvent event)
+      {
+         statusBar.setText(String.format(&quot;Mouse entered at [%d, %d]&quot;,
+            event.getX(), event.getY()));
+         mousePanel.setBackground(Color.GREEN);
+      }
+
+      // handle event when mouse exits area
+      @Override
+      public void mouseExited(MouseEvent event)
+      {
+         statusBar.setText(&quot;Mouse outside JPanel&quot;);
+         mousePanel.setBackground(Color.WHITE);
+      }
+
+      // MouseMotionListener event handlers
+      // handle event when user drags mouse with button pressed
+      @Override
+      public void mouseDragged(MouseEvent event)
+      {
+         statusBar.setText(String.format(&quot;Dragged at [%d, %d]&quot;,
+            event.getX(), event.getY()));
+      }
+
+      // handle event when user moves mouse
+      @Override
+      public void mouseMoved(MouseEvent event)
+      {
+         statusBar.setText(String.format(&quot;Moved at [%d, %d]&quot;,
+            event.getX(), event.getY()));
+      }
+   } // end inner class MouseHandler
+} // end class MouseTrackerFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.29: MouseTrackerFrame.java / MouseTracker</h2>
+        <button type="button" class="copy-btn" data-target="code-15">Copy</button>
+      </div>
+      <pre><code id="code-15">// Fig. 12.29: MouseTrackerFrame.java
+// Testing MouseTrackerFrame.
+import javax.swing.JFrame;
+
+public class MouseTracker
+{
+   public static void main(String[] args)
+   {
+      MouseTrackerFrame mouseTrackerFrame = new MouseTrackerFrame();
+      mouseTrackerFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      mouseTrackerFrame.setSize(300, 100);
+      mouseTrackerFrame.setVisible(true);
+   }
+} // end class MouseTracker</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.31: MouseDetailsFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-16">Copy</button>
+      </div>
+      <pre><code id="code-16">// Fig. 12.31: MouseDetailsFrame.java
+// Demonstrating mouse clicks and distinguishing between mouse buttons.
+import java.awt.BorderLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+
+public class MouseDetailsFrame extends JFrame
+{
+   private String details; // String displayed in the statusBar
+   private final JLabel statusBar; // JLabel at bottom of window
+
+   // constructor sets title bar String and register mouse listener
+   public MouseDetailsFrame()
+   {
+      super(&quot;Mouse clicks and buttons&quot;);
+
+      statusBar = new JLabel(&quot;Click the mouse&quot;);
+      add(statusBar, BorderLayout.SOUTH);
+      addMouseListener(new MouseClickHandler()); // add handler
+   }
+
+   // inner class to handle mouse events
+   private class MouseClickHandler extends MouseAdapter
+   {
+      // handle mouse-click event and determine which button was pressed
+      @Override
+      public void mouseClicked(MouseEvent event)
+      {
+         int xPos = event.getX(); // get x-position of mouse
+         int yPos = event.getY(); // get y-position of mouse
+
+         details = String.format(&quot;Clicked %d time(s)&quot;,
+            event.getClickCount());
+
+         if (event.isMetaDown()) // right mouse button
+            details += &quot; with right mouse button&quot;;
+         else if (event.isAltDown()) // middle mouse button
+            details += &quot; with center mouse button&quot;;
+         else // left mouse button
+            details += &quot; with left mouse button&quot;;
+
+         statusBar.setText(details); // display message in statusBar
+      }
+   }
+} // end class MouseDetailsFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.32: MouseDetails.java</h2>
+        <button type="button" class="copy-btn" data-target="code-17">Copy</button>
+      </div>
+      <pre><code id="code-17">// Fig. 12.32: MouseDetails.java
+// Testing MouseDetailsFrame.
+import javax.swing.JFrame;
+
+public class MouseDetails
+{
+   public static void main(String[] args)
+   {
+      MouseDetailsFrame mouseDetailsFrame = new MouseDetailsFrame();
+      mouseDetailsFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      mouseDetailsFrame.setSize(400, 150);
+      mouseDetailsFrame.setVisible(true);
+   }
+} // end class MouseDetails</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.34: PaintPanel.java</h2>
+        <button type="button" class="copy-btn" data-target="code-18">Copy</button>
+      </div>
+      <pre><code id="code-18">// Fig. 12.34: PaintPanel.java
+// Adapter class used to implement event handlers.
+import java.awt.Point;
+import java.awt.Graphics;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
+import java.util.ArrayList;
+import javax.swing.JPanel;
+
+public class PaintPanel extends JPanel
+{
+   // list of Point references
+   private final ArrayList&lt;Point&gt; points = new ArrayList&lt;&gt;();
+
+   // set up GUI and register mouse event handler
+   public PaintPanel()
+   {
+      // handle frame mouse motion event
+      addMouseMotionListener(
+         new MouseMotionAdapter() // anonymous inner class
+         {
+            // store drag coordinates and repaint
+            @Override
+            public void mouseDragged(MouseEvent event)
+            {
+               points.add(event.getPoint());
+               repaint(); // repaint JFrame
+            }
+         }
+      );
+   }
+
+   // draw ovals in a 4-by-4 bounding box at specified locations on window
+   @Override
+   public void paintComponent(Graphics g)
+   {
+      super.paintComponent(g); // clears drawing area
+
+      // draw all points
+      for (Point point : points)
+         g.fillOval(point.x, point.y, 4, 4);
+   }
+} // end class PaintPanel</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.35: Painter.java</h2>
+        <button type="button" class="copy-btn" data-target="code-19">Copy</button>
+      </div>
+      <pre><code id="code-19">// Fig. 12.35: Painter.java
+// Testing PaintPanel.
+import java.awt.BorderLayout;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+
+public class Painter
+{
+   public static void main(String[] args)
+   {
+      // create JFrame
+      JFrame application = new JFrame(&quot;A simple paint program&quot;);
+
+      PaintPanel paintPanel = new PaintPanel();
+      application.add(paintPanel, BorderLayout.CENTER);
+
+      // create a label and place it in SOUTH of BorderLayout
+      application.add(new JLabel(&quot;Drag the mouse to draw&quot;),
+         BorderLayout.SOUTH);
+
+      application.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      application.setSize(400, 200);
+      application.setVisible(true);
+   }
+} // end class Painter</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.36: KeyDemoFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-20">Copy</button>
+      </div>
+      <pre><code id="code-20">// Fig. 12.36: KeyDemoFrame.java
+// Key event handling.
+import java.awt.Color;
+import java.awt.event.KeyListener;
+import java.awt.event.KeyEvent;
+import javax.swing.JFrame;
+import javax.swing.JTextArea;
+
+public class KeyDemoFrame extends JFrame implements KeyListener
+{
+   private final String line1 = &quot;&quot;; // first line of text area
+   private final String line2 = &quot;&quot;; // second line of text area
+   private final String line3 = &quot;&quot;; // third line of text area
+   private final JTextArea textArea; // text area to display output
+
+   // KeyDemoFrame constructor
+   public KeyDemoFrame()
+   {
+      super(&quot;Demonstrating Keystroke Events&quot;);
+
+      textArea = new JTextArea(10, 15); // set up JTextArea
+      textArea.setText(&quot;Press any key on the keyboard...&quot;);
+      textArea.setEnabled(false);
+      textArea.setDisabledTextColor(Color.BLACK);
+      add(textArea); // add text area to JFrame
+
+      addKeyListener(this); // allow frame to process key events
+   }
+
+   // handle press of any key
+   @Override
+   public void keyPressed(KeyEvent event)
+   {
+      line1 = String.format(&quot;Key pressed: %s&quot;,
+         KeyEvent.getKeyText(event.getKeyCode())); // show pressed key
+      setLines2and3(event); // set output lines two and three
+   }
+
+   // handle release of any key
+   @Override
+   public void keyReleased(KeyEvent event)
+   {
+      line1 = String.format(&quot;Key released: %s&quot;,
+         KeyEvent.getKeyText(event.getKeyCode())); // show released key
+      setLines2and3(event); // set output lines two and three
+   }
+
+   // handle press of an action key
+   @Override
+   public void keyTyped(KeyEvent event)
+   {
+      line1 = String.format(&quot;Key typed: %s&quot;, event.getKeyChar());
+      setLines2and3(event); // set output lines two and three
+   }
+
+   // set second and third lines of output
+   private void setLines2and3(KeyEvent event)
+   {
+      line2 = String.format(&quot;This key is %san action key&quot;,
+         (event.isActionKey() ? &quot;&quot; : &quot;not &quot;));
+
+      String temp = KeyEvent.getKeyModifiersText(event.getModifiers());
+
+      line3 = String.format(&quot;Modifier keys pressed: %s&quot;,
+         (temp.equals(&quot;&quot;) ? &quot;none&quot; : temp)); // output modifiers
+
+      textArea.setText(String.format(&quot;%s\n%s\n%s\n&quot;,
+         line1, line2, line3)); // output three lines of text
+   }
+} // end class KeyDemoFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.37: KeyDemo.java</h2>
+        <button type="button" class="copy-btn" data-target="code-21">Copy</button>
+      </div>
+      <pre><code id="code-21">// Fig. 12.37: KeyDemo.java
+// Testing KeyDemoFrame.
+import javax.swing.JFrame;
+
+public class KeyDemo
+{
+   public static void main(String[] args)
+   {
+      KeyDemoFrame keyDemoFrame = new KeyDemoFrame();
+      keyDemoFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      keyDemoFrame.setSize(350, 100);
+      keyDemoFrame.setVisible(true);
+   }
+} // end class KeyDemo</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.39: FlowLayoutFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-22">Copy</button>
+      </div>
+      <pre><code id="code-22">// Fig. 12.39: FlowLayoutFrame.java
+// FlowLayout allows components to flow over multiple lines.
+import java.awt.FlowLayout;
+import java.awt.Container;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JFrame;
+import javax.swing.JButton;
+
+public class FlowLayoutFrame extends JFrame
+{
+   private final JButton leftJButton; // button to set alignment left
+   private final JButton centerJButton; // button to set alignment center
+   private final JButton rightJButton; // button to set alignment right
+   private final FlowLayout layout; // layout object
+   private final Container container; // container to set layout
+
+   // set up GUI and register button listeners
+   public FlowLayoutFrame()
+   {
+      super(&quot;FlowLayout Demo&quot;);
+
+      layout = new FlowLayout();
+      container = getContentPane(); // get container to layout
+      setLayout(layout);
+
+      // set up leftJButton and register listener
+      leftJButton = new JButton(&quot;Left&quot;);
+      add(leftJButton); // add Left button to frame
+      leftJButton.addActionListener(
+         new ActionListener() // anonymous inner class
+         {
+            // process leftJButton event
+            @Override
+            public void actionPerformed(ActionEvent event)
+            {
+               layout.setAlignment(FlowLayout.LEFT);
+
+               // realign attached components
+               layout.layoutContainer(container);
+            }
+         }
+      );
+
+      // set up centerJButton and register listener
+      centerJButton = new JButton(&quot;Center&quot;);
+      add(centerJButton); // add Center button to frame
+      centerJButton.addActionListener(
+         new ActionListener() // anonymous inner class
+         {
+            // process centerJButton event
+            @Override
+            public void actionPerformed(ActionEvent event)
+            {
+               layout.setAlignment(FlowLayout.CENTER);
+
+               // realign attached components
+               layout.layoutContainer(container);
+            }
+         }
+      );
+
+      // set up rightJButton and register listener
+      rightJButton = new JButton(&quot;Right&quot;);
+      add(rightJButton); // add Right button to frame
+      rightJButton.addActionListener(
+         new ActionListener() // anonymous inner class
+         {
+            // process rightJButton event
+            @Override
+            public void actionPerformed(ActionEvent event)
+            {
+               layout.setAlignment(FlowLayout.RIGHT);
+
+               // realign attached components
+               layout.layoutContainer(container);
+            }
+         }
+      );
+   } // end FlowLayoutFrame constructor
+} // end class FlowLayoutFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.40: FlowLayoutDemo.java</h2>
+        <button type="button" class="copy-btn" data-target="code-23">Copy</button>
+      </div>
+      <pre><code id="code-23">// Fig. 12.40: FlowLayoutDemo.java
+// Testing FlowLayoutFrame.
+import javax.swing.JFrame;
+
+public class FlowLayoutDemo
+{
+   public static void main(String[] args)
+   {
+      FlowLayoutFrame flowLayoutFrame = new FlowLayoutFrame();
+      flowLayoutFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      flowLayoutFrame.setSize(300, 75);
+      flowLayoutFrame.setVisible(true);
+   }
+} // end class FlowLayoutDemo</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.41: BorderLayoutFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-24">Copy</button>
+      </div>
+      <pre><code id="code-24">// Fig. 12.41: BorderLayoutFrame.java
+// BorderLayout containing five buttons.
+import java.awt.BorderLayout;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JFrame;
+import javax.swing.JButton;
+
+public class BorderLayoutFrame extends JFrame implements ActionListener
+{
+   private final JButton[] buttons; // array of buttons to hide portions
+   private static final String[] names = {&quot;Hide North&quot;, &quot;Hide South&quot;,
+      &quot;Hide East&quot;, &quot;Hide West&quot;, &quot;Hide Center&quot;};
+   private final BorderLayout layout;
+
+   // set up GUI and event handling
+   public BorderLayoutFrame()
+   {
+      super(&quot;BorderLayout Demo&quot;);
+
+      layout = new BorderLayout(5, 5); // 5 pixel gaps
+      setLayout(layout);
+      buttons = new JButton[names.length];
+
+      // create JButtons and register listeners for them
+      for (int count = 0; count &lt; names.length; count++)
+      {
+         buttons[count] = new JButton(names[count]);
+         buttons[count].addActionListener(this);
+      }
+
+      add(buttons[0], BorderLayout.NORTH);
+      add(buttons[1], BorderLayout.SOUTH);
+      add(buttons[2], BorderLayout.EAST);
+      add(buttons[3], BorderLayout.WEST);
+      add(buttons[4], BorderLayout.CENTER);
+   }
+
+   // handle button events
+   @Override
+   public void actionPerformed(ActionEvent event)
+   {
+      // check event source and lay out content pane correspondingly
+      for (JButton button : buttons)
+      {
+         if (event.getSource() == button)
+            button.setVisible(false); // hide the button that was clicked
+         else
+            button.setVisible(true); // show other buttons
+      }
+
+      layout.layoutContainer(getContentPane()); // lay out content pane
+   }
+} // end class BorderLayoutFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.42: BorderLayoutDemo.java</h2>
+        <button type="button" class="copy-btn" data-target="code-25">Copy</button>
+      </div>
+      <pre><code id="code-25">// Fig. 12.42: BorderLayoutDemo.java
+// Testing BorderLayoutFrame.
+import javax.swing.JFrame;
+
+public class BorderLayoutDemo
+{
+   public static void main(String[] args)
+   {
+      BorderLayoutFrame borderLayoutFrame = new BorderLayoutFrame();
+      borderLayoutFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      borderLayoutFrame.setSize(300, 200);
+      borderLayoutFrame.setVisible(true);
+   }
+} // end class BorderLayoutDemo</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.43: GridLayoutFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-26">Copy</button>
+      </div>
+      <pre><code id="code-26">// Fig. 12.43: GridLayoutFrame.java
+// GridLayout containing six buttons.
+import java.awt.GridLayout;
+import java.awt.Container;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JFrame;
+import javax.swing.JButton;
+
+public class GridLayoutFrame extends JFrame implements ActionListener
+{
+   private final JButton[] buttons; // array of buttons
+   private static final String[] names =
+      { &quot;one&quot;, &quot;two&quot;, &quot;three&quot;, &quot;four&quot;, &quot;five&quot;, &quot;six&quot; };
+   private boolean toggle = true; // toggle between two layouts
+   private final Container container; // frame container
+   private final GridLayout gridLayout1; // first gridlayout
+   private final GridLayout gridLayout2; // second gridlayout
+
+   // no-argument constructor
+   public GridLayoutFrame()
+   {
+      super(&quot;GridLayout Demo&quot;);
+      gridLayout1 = new GridLayout(2, 3, 5, 5); // 2 by 3; gaps of 5
+      gridLayout2 = new GridLayout(3, 2); // 3 by 2; no gaps
+      container = getContentPane();
+      setLayout(gridLayout1);
+      buttons = new JButton[names.length];
+
+      for (int count = 0; count &lt; names.length; count++)
+      {
+         buttons[count] = new JButton(names[count]);
+         buttons[count].addActionListener(this); // register listener
+         add(buttons[count]); // add button to JFrame
+      }
+   }
+
+   // handle button events by toggling between layouts
+   @Override
+   public void actionPerformed(ActionEvent event)
+   {
+      if (toggle) // set layout based on toggle
+         container.setLayout(gridLayout2);
+      else
+         container.setLayout(gridLayout1);
+
+      toggle = !toggle;
+      container.validate(); // re-lay out container
+   }
+} // end class GridLayoutFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.44: GridLayoutDemo.java</h2>
+        <button type="button" class="copy-btn" data-target="code-27">Copy</button>
+      </div>
+      <pre><code id="code-27">// Fig. 12.44: GridLayoutDemo.java
+// Testing GridLayoutFrame.
+import javax.swing.JFrame;
+
+public class GridLayoutDemo
+{
+   public static void main(String[] args)
+   {
+      GridLayoutFrame gridLayoutFrame = new GridLayoutFrame();
+      gridLayoutFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      gridLayoutFrame.setSize(300, 200);
+      gridLayoutFrame.setVisible(true);
+   }
+} // end class GridLayoutDemo</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.45: PanelFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-28">Copy</button>
+      </div>
+      <pre><code id="code-28">// Fig. 12.45: PanelFrame.java
+// Using a JPanel to help lay out components.
+import java.awt.GridLayout;
+import java.awt.BorderLayout;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JButton;
+
+public class PanelFrame extends JFrame
+{
+   private final JPanel buttonJPanel; // panel to hold buttons
+   private final JButton[] buttons;
+
+   // no-argument constructor
+   public PanelFrame()
+   {
+      super(&quot;Panel Demo&quot;);
+      buttons = new JButton[5];
+      buttonJPanel = new JPanel();
+      buttonJPanel.setLayout(new GridLayout(1, buttons.length));
+
+      // create and add buttons
+      for (int count = 0; count &lt; buttons.length; count++)
+      {
+         buttons[count] = new JButton(&quot;Button &quot; + (count + 1));
+         buttonJPanel.add(buttons[count]); // add button to panel
+      }
+
+      add(buttonJPanel, BorderLayout.SOUTH); // add panel to JFrame
+   }
+} // end class PanelFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.46: PanelDemo.java</h2>
+        <button type="button" class="copy-btn" data-target="code-29">Copy</button>
+      </div>
+      <pre><code id="code-29">// Fig. 12.46: PanelDemo.java
+// Testing PanelFrame.
+import javax.swing.JFrame;
+
+public class PanelDemo extends JFrame
+{
+   public static void main(String[] args)
+   {
+      PanelFrame panelFrame = new PanelFrame();
+      panelFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      panelFrame.setSize(450, 200);
+      panelFrame.setVisible(true);
+   }
+} // end class PanelDemo</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.47: TextAreaFrame.java</h2>
+        <button type="button" class="copy-btn" data-target="code-30">Copy</button>
+      </div>
+      <pre><code id="code-30">// Fig. 12.47: TextAreaFrame.java
+// Copying selected text from one JText area to another.
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.Box;
+import javax.swing.JFrame;
+import javax.swing.JTextArea;
+import javax.swing.JButton;
+import javax.swing.JScrollPane;
+
+public class TextAreaFrame extends JFrame
+{
+   private final JTextArea textArea1; // displays demo string
+   private final JTextArea textArea2; // highlighted text is copied here
+   private final JButton copyJButton; // initiates copying of text
+
+   // no-argument constructor
+   public TextAreaFrame()
+   {
+      super(&quot;TextArea Demo&quot;);
+      Box box = Box.createHorizontalBox(); // create box
+      String demo = &quot;This is a demo string to\n&quot; +
+         &quot;illustrate copying text\nfrom one textarea to \n&quot; +
+         &quot;another textarea using an\nexternal event\n&quot;;
+
+      textArea1 = new JTextArea(demo, 10, 15);
+      box.add(new JScrollPane(textArea1)); // add scrollpane
+
+      copyJButton = new JButton(&quot;Copy &gt;&gt;&gt;&quot;); // create copy button
+      box.add(copyJButton); // add copy button to box
+      copyJButton.addActionListener(
+         new ActionListener() // anonymous inner class
+         {
+            // set text in textArea2 to selected text from textArea1
+            @Override
+            public void actionPerformed(ActionEvent event)
+            {
+               textArea2.setText(textArea1.getSelectedText());
+            }
+         }
+      );
+
+      textArea2 = new JTextArea(10, 15);
+      textArea2.setEditable(false);
+      box.add(new JScrollPane(textArea2)); // add scrollpane
+
+      add(box); // add box to frame
+   }
+} // end class TextAreaFrame</code></pre>
+    </section>
+    <section class="snippet-card">
+      <div class="snippet-header">
+        <h2>Fig. 12.48: TextAreaDemo.java</h2>
+        <button type="button" class="copy-btn" data-target="code-31">Copy</button>
+      </div>
+      <pre><code id="code-31">// Fig. 12.48: TextAreaDemo.java
+// Testing TextAreaFrame.
+import javax.swing.JFrame;
+
+public class TextAreaDemo
+{
+   public static void main(String[] args)
+   {
+      TextAreaFrame textAreaFrame = new TextAreaFrame();
+      textAreaFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      textAreaFrame.setSize(425, 200);
+      textAreaFrame.setVisible(true);
+   }
+} // end class TextAreaDemo</code></pre>
+    </section>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Capture the raw source BEFORE highlighting injects <span> tags.
+      var rawText = {};
+      document.querySelectorAll('pre code').forEach(function (block) {
+        rawText[block.id] = block.textContent;
+        if (window.hljs) {
+          block.classList.add('language-java');
+          hljs.highlightElement(block);
+        }
+      });
+
+      function fallbackCopy(text, onSuccess) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          if (document.execCommand('copy')) onSuccess();
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (button) {
+        var label = button.textContent;
+        var timer;
+
+        function markCopied() {
+          button.textContent = 'Copied!';
+          button.classList.add('copied');
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            button.textContent = label;
+            button.classList.remove('copied');
+          }, 1500);
+        }
+
+        button.addEventListener('click', function () {
+          var id = button.getAttribute('data-target');
+          var text = rawText[id];
+          if (text === undefined) return;
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              fallbackCopy(text, markCopied);
+            });
+          } else {
+            fallbackCopy(text, markCopied);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
